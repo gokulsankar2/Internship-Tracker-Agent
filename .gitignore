@@ -1,0 +1,19 @@
+# Secrets / credentials
+secrets/
+.env
+
+# Local state
+data/*.db
+data/*.db-journal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# OS
+.DS_Store
