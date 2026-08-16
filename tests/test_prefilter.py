@@ -34,9 +34,15 @@ def test_score_weak_match_on_weak_domain_without_keyword():
     assert result.strength == "weak"
 
 
-def test_score_no_match_returns_not_a_candidate():
+def test_score_no_header_signal_still_a_weak_candidate():
+    # score_candidate only ever runs on messages Gmail's query already
+    # matched, so a lack of subject/sender signal here means the match came
+    # from the body (which this header-only pass can't see) — it must stay
+    # a candidate rather than be silently dropped. See prefilter.py.
     result = score_candidate(sender="friend@example.com", subject="Dinner tonight?")
-    assert not result.is_candidate
+    assert result.is_candidate
+    assert result.strength == "weak"
+    assert "matched Gmail search query only" in result.reasons[0]
 
 
 def test_score_is_case_insensitive():
